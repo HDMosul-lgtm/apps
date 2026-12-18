@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
@@ -5,296 +6,537 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
-/* ========== الثيم الأصلي (الأزرق + الذهبي) من الكود الأول ========== */
+/* ========== القالب الجديد: نيون زجاجي (Glassmorphism + Neon) ========== */
 :root {
-  --primary-color: #00529f;
-  --secondary-color: #febd11;
-  --bg-gradient-start: #f5f7fa;
-  --bg-gradient-end: #ffffff;
-  --card-bg: #ffffff;
-  --text-color: #0a1a2b;
-  --border-color: #febd11;
-  --btn-radius: 50px;
-  --btn-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  --primary-color: #00e5ff;
+  --secondary-color: #ff2d78;
+  --accent-color: #ffd700;
+  --bg-gradient-start: #070b14;
+  --bg-gradient-end: #101a2e;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(0, 229, 255, 0.28);
+  --text-color: #eaf2ff;
+  --text-muted: #8fa3bf;
+  --btn-radius: 14px;
+  --btn-shadow: 0 8px 28px rgba(0, 229, 255, 0.18);
   --title-font-family: 'Cairo', sans-serif;
 }
 
-/* الوضع الليلي */
-[data-theme="dark"] {
-  --primary-color: #1e90ff;
-  --secondary-color: #ffd700;
-  --bg-gradient-start: #1a1a2e;
-  --bg-gradient-end: #16213e;
-  --card-bg: #0f3460;
-  --text-color: #e0e0e0;
-  --border-color: #ffd700;
-  --btn-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+/* الوضع النهاري (فاتح جديد) */
+body[data-theme="light"] {
+  --primary-color: #0062cc;
+  --secondary-color: #d81b60;
+  --accent-color: #ff9800;
+  --bg-gradient-start: #eef3fb;
+  --bg-gradient-end: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 98, 204, 0.2);
+  --text-color: #0d1b2a;
+  --text-muted: #5a6b82;
+  --btn-shadow: 0 8px 24px rgba(0, 98, 204, 0.12);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: 'Cairo', sans-serif;
-  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
-  background-image: radial-gradient(circle at 20% 30%, rgba(254, 189, 17, 0.08) 0%, transparent 30%),
-                    radial-gradient(circle at 80% 70%, rgba(0, 82, 159, 0.08) 0%, transparent 30%);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(0,229,255,0.10), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(255,45,120,0.10), transparent 38%),
+    radial-gradient(circle at 50% 50%, rgba(255,215,0,0.04), transparent 55%),
+    linear-gradient(160deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
   color: var(--text-color);
   min-height: 100vh;
-  transition: background 0.3s ease, color 0.3s ease;
-  background-attachment: fixed;
+  transition: background 0.4s ease, color 0.4s ease;
   overflow-x: hidden;
-  position: relative;
 }
 
-/* الملاحظة الأخلاقية */
-#ethicalNotice {
-  background: rgba(0, 0, 0, 0.9);
-  color: white;
-  text-align: center;
-  padding: 20px;
-  border-bottom: 3px solid var(--secondary-color);
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  box-sizing: border-box;
+/* ========== شاشة البداية المتحركة الأصلية (لم تُلمس) ========== */
+#splashScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #0a2a4a 0%, #001a33 60%, #000d1a 100%);
+  color: #fff;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
 }
-.notice-box {
-  background: linear-gradient(145deg, #0a2a4a, #003366);
+#splashScreen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254,189,17,0.25) 0%, rgba(0,82,159,0.15) 40%, transparent 70%);
+  animation: splashPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes splashPulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.splash-logo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
   border: 3px solid #febd11;
-  border-radius: 30px;
-  padding: 25px 15px;
-  max-width: 900px;
-  margin: 0 auto;
-  color: white;
-  box-shadow: 0 0 40px rgba(254, 189, 17, 0.6);
+  box-shadow: 0 0 40px rgba(254,189,17,0.8), 0 0 80px rgba(0,82,159,0.6);
+  object-fit: cover;
+  animation: splashLogoIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, splashFloat 3s ease-in-out infinite 1s;
+  opacity: 0;
+  transform: scale(0.3) rotate(-30deg);
 }
-.notice-icon { font-size: 5vw; margin-bottom: 8px; color: #febd11; }
-.notice-text { font-size: 3.5vw; font-weight: 900; line-height: 1.6; margin: 0; }
-.notice-text span { color: #febd11; }
-.notice-sub { font-size: 2.2vw; margin-top: 15px; color: #febd11; font-weight: 700; }
+@keyframes splashLogoIn {
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes splashFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.splash-title {
+  margin-top: 25px;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #febd11, #ffffff, #febd11);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: splashTextIn 1.2s ease forwards 0.4s, splashShine 2.5s linear infinite 1.2s;
+  opacity: 0;
+  transform: translateY(30px);
+  text-align: center;
+  padding: 0 20px;
+}
+@keyframes splashTextIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes splashShine {
+  to { background-position: 200% center; }
+}
+.splash-sub {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #febd11;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: splashTextIn 1s ease forwards 0.9s;
+}
+.splash-contact {
+  margin-top: 35px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid #febd11;
+  border-radius: 50px;
+  padding: 12px 28px;
+  box-shadow: 0 0 30px rgba(254,189,17,0.35);
+  opacity: 0;
+  animation: splashTextIn 1s ease forwards 1.4s;
+}
+.splash-contact i {
+  font-size: 2rem;
+  color: #29b6f6;
+  filter: drop-shadow(0 0 10px rgba(41,182,246,0.8));
+  animation: splashIconBounce 1.5s ease-in-out infinite;
+}
+@keyframes splashIconBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.08); }
+}
+.splash-contact span {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #fff;
+  direction: ltr;
+  letter-spacing: 1px;
+}
+.splash-contact .tg-label {
+  font-size: 0.85rem;
+  color: #febd11;
+  display: block;
+  margin-bottom: 2px;
+}
+.splash-progress {
+  position: absolute;
+  bottom: 40px;
+  width: 70%;
+  max-width: 400px;
+  height: 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.splash-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #febd11, #00529f);
+  border-radius: 10px;
+  animation: splashProgress 6s linear forwards;
+}
+@keyframes splashProgress {
+  to { width: 100%; }
+}
 
-/* أزرار التحكم بالثيم (نهاري / ليلي) */
+/* إخفاء الملاحظة الأخلاقية */
+#ethicalNotice { display: none !important; }
+
+/* أزرار الثيم */
 .theme-switcher {
   position: fixed; bottom: 20px; left: 20px; z-index: 9999;
   display: flex; gap: 8px; background: var(--card-bg); padding: 8px 12px;
-  border-radius: 50px; border: 1px solid var(--secondary-color);
-  box-shadow: var(--btn-shadow); backdrop-filter: blur(5px);
+  border-radius: 50px; border: 1px solid var(--card-border);
+  box-shadow: var(--btn-shadow); backdrop-filter: blur(12px);
 }
 .theme-btn {
-  width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--text-color);
-  cursor: pointer; transition: transform 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--text-color); cursor: pointer;
+  transition: transform 0.2s;
 }
-.theme-btn:hover { transform: scale(1.2); border-color: var(--secondary-color); }
-.theme-btn[data-theme-name="light"] { background: linear-gradient(145deg, #00529f, #febd11); }
-.theme-btn[data-theme-name="dark"] { background: linear-gradient(145deg, #1e90ff, #0f3460); }
+.theme-btn:hover { transform: scale(1.2); border-color: var(--primary-color); }
+.theme-btn[data-theme-name="light"] { background: linear-gradient(145deg, #0062cc, #ff9800); }
+.theme-btn[data-theme-name="dark"] { background: linear-gradient(145deg, #00e5ff, #ff2d78); }
 
 .maintenance-overlay {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  background: var(--bg-gradient-start); z-index: 9998; display: none;
-  align-items: center; justify-content: center;
+  position: fixed; inset: 0; background: var(--bg-gradient-start);
+  z-index: 9998; display: none; align-items: center; justify-content: center;
   font-size: 12vw; color: var(--primary-color);
   text-shadow: 0 0 30px var(--secondary-color);
 }
-.main-content { transition: opacity 0.2s; }
+.main-content { transition: opacity 0.3s; }
 .main-content.hidden { display: none; }
 
+/* الهيدر */
 header {
-  text-align: center; padding: 20px 0 10px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), transparent);
-  border-bottom: 2px solid var(--secondary-color);
-  margin-bottom: 20px;
+  text-align: center; padding: 32px 0 22px;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 25px; position: relative;
 }
-.logo-container { display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
+header::after {
+  content: ''; position: absolute; bottom: -1px; left: 50%;
+  transform: translateX(-50%); width: 140px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), var(--secondary-color), transparent);
+}
+.logo-container { display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
 #storeLogo {
-  width: 60px; filter: drop-shadow(0 5px 15px rgba(254, 189, 17, 0.3));
-  transition: transform 0.3s; cursor: pointer; border-radius: 50%;
+  width: 70px; border-radius: 50%;
+  border: 3px solid var(--primary-color);
+  box-shadow: 0 0 25px rgba(0,229,255,0.6), 0 0 55px rgba(255,45,120,0.3);
+  transition: transform 0.4s, box-shadow 0.4s; cursor: pointer;
 }
-#storeLogo:hover { transform: scale(1.1); }
+#storeLogo:hover {
+  transform: scale(1.1) rotate(8deg);
+  box-shadow: 0 0 40px rgba(0,229,255,0.9), 0 0 80px rgba(255,45,120,0.5);
+}
 #storeName {
-  font-size: 2.8rem; font-weight: 900; line-height: 1.2;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color) 50%, var(--secondary-color) 100%);
+  font-size: 2.6rem; font-weight: 900; letter-spacing: 3px; margin: 0;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  background-size: 200% auto;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  color: var(--primary-color); margin: 0; letter-spacing: 2px;
-  text-transform: uppercase; font-family: var(--title-font-family);
+  animation: brandShine 4s linear infinite;
+  font-family: var(--title-font-family);
 }
+@keyframes brandShine { to { background-position: 200% center; } }
 .sub-brand {
-  font-size: 14px; letter-spacing: 8px; color: var(--primary-color);
-  font-weight: 800; opacity: 0.9; margin-top: -5px; margin-bottom: 5px;
+  font-size: 13px; letter-spacing: 6px; color: var(--text-muted);
+  font-weight: 800; margin-top: 4px;
 }
 
+/* شريط المعلومات */
 .info-pill {
-  background: rgba(255, 255, 255, 0.85); border: 1.5px solid var(--secondary-color);
-  border-radius: 100px; padding: 10px 20px; margin: 15px auto;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px; padding: 12px 20px; margin: 15px auto;
   display: flex; gap: 15px; width: 95%; max-width: 900px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--btn-shadow); backdrop-filter: blur(14px);
   align-items: center; justify-content: space-evenly; flex-wrap: wrap;
 }
 #liveClock { color: var(--primary-color); font-weight: 900; font-family: monospace; font-size: 1.2rem; }
-#liveDate { color: var(--text-color); font-weight: 700; font-size: 0.95rem; background: rgba(254, 189, 17, 0.15); padding: 5px 15px; border-radius: 50px; }
-.dhikr { color: var(--primary-color); font-weight: 800; font-size: 1rem; }
+#liveDate {
+  color: var(--text-color); font-weight: 700; font-size: 0.95rem;
+  background: rgba(0,229,255,0.1); padding: 5px 15px; border-radius: 50px;
+  border: 1px solid var(--card-border);
+}
+.dhikr { color: var(--accent-color); font-weight: 800; font-size: 1rem; }
 
+/* صندوق Downloader */
 .downloader-mini-container { max-width: 450px; margin: 10px auto 5px; padding: 0 20px; }
 .downloader-mini-box {
   display: flex; align-items: center; background: var(--card-bg);
-  border: 2px solid var(--secondary-color); border-radius: 40px;
-  overflow: hidden; box-shadow: var(--btn-shadow); transition: all 0.3s; height: 48px;
+  border: 1.5px solid var(--card-border); border-radius: 16px;
+  overflow: hidden; box-shadow: var(--btn-shadow); height: 50px;
+  backdrop-filter: blur(12px); transition: all 0.3s;
 }
-.downloader-mini-box:focus-within { border-color: var(--primary-color); box-shadow: 0 6px 20px rgba(0, 82, 159, 0.15); }
-.downloader-mini-box i { padding: 0 12px; color: var(--primary-color); font-size: 1rem; }
+.downloader-mini-box:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 22px rgba(0,229,255,0.45);
+}
+.downloader-mini-box i { padding: 0 14px; color: var(--primary-color); font-size: 1rem; }
 .downloader-mini-box input {
-  flex: 1; padding: 12px 5px 12px 0; border: none; outline: none;
+  flex: 1; padding: 12px 5px; border: none; outline: none;
   font-family: 'Cairo', sans-serif; font-size: 0.9rem;
   background: transparent; color: var(--text-color);
 }
-.downloader-mini-box input::placeholder { color: #aaa; font-size: 0.85rem; }
+.downloader-mini-box input::placeholder { color: var(--text-muted); }
 .downloader-mini-box button {
-  background: var(--primary-color); color: white; border: none;
-  padding: 0 18px; height: 100%; font-family: 'Cairo', sans-serif;
-  font-weight: 700; font-size: 0.85rem; cursor: pointer;
-  transition: all 0.3s; border-right: 1px solid var(--secondary-color); white-space: nowrap;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff; border: none; padding: 0 22px; height: 100%;
+  font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.85rem;
+  cursor: pointer; transition: all 0.3s; white-space: nowrap;
 }
-.downloader-mini-box button:hover { background: var(--secondary-color); color: black; }
-.downloader-mini-box button i { padding: 0; margin-left: 4px; color: inherit; font-size: 0.85rem; }
+.downloader-mini-box button:hover { filter: brightness(1.15); }
 
-.tabs-container { display: flex; justify-content: center; gap: 20px; margin: 20px auto; padding: 0 20px; }
+/* التبويبات */
+.tabs-container { display: flex; justify-content: center; gap: 15px; margin: 25px auto; padding: 0 20px; }
 .tab-btn {
-  flex: 1; max-width: 250px; background: var(--card-bg);
-  border: 2px solid var(--secondary-color); color: var(--primary-color);
-  padding: 12px 20px; border-radius: var(--btn-radius); cursor: pointer;
-  font-family: 'Cairo'; font-weight: 800; font-size: 1.1rem;
-  transition: all 0.3s; outline: none; box-shadow: var(--btn-shadow);
+  flex: 1; max-width: 220px; background: var(--card-bg);
+  border: 1.5px solid var(--card-border); color: var(--text-color);
+  padding: 13px 20px; border-radius: 14px; cursor: pointer;
+  font-family: 'Cairo'; font-weight: 800; font-size: 1rem;
+  transition: all 0.3s; backdrop-filter: blur(12px);
+  box-shadow: var(--btn-shadow);
 }
-.tab-btn.active, .tab-btn:focus { background: var(--primary-color); color: white; border-color: var(--secondary-color); transform: scale(1.02); }
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 8px 25px rgba(0,229,255,0.4);
+  transform: translateY(-2px);
+}
+.tab-btn:hover:not(.active) { border-color: var(--primary-color); }
 
+/* الشبكة */
 .grid {
-  display: grid; gap: 25px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  display: grid; gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   padding: 20px; max-width: 1400px; margin: 0 auto;
 }
+
+/* البطاقة */
 .card {
-  background: var(--card-bg); border: 2px solid var(--secondary-color);
-  border-radius: 24px; padding: 25px 20px 20px; text-align: center;
-  position: relative; transition: all 0.4s; overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 22px; padding: 28px 20px 22px;
+  text-align: center; position: relative; overflow: hidden;
   display: flex; flex-direction: column;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--btn-shadow);
+  backdrop-filter: blur(14px);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   cursor: pointer; outline: none;
 }
 .card::before {
-  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
-  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  opacity: 0.9;
 }
-.card:hover, .card:focus { transform: translateY(-8px); border-color: var(--primary-color); box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2); }
-.store-card { background: linear-gradient(145deg, var(--card-bg), rgba(0,0,0,0.02)) !important; border: 2px solid var(--primary-color) !important; }
+.card::after {
+  content: ''; position: absolute; inset: 0; border-radius: 22px;
+  background: radial-gradient(circle at 50% 0%, rgba(0,229,255,0.14), transparent 65%);
+  opacity: 0; transition: opacity 0.4s; pointer-events: none;
+}
+.card:hover, .card:focus {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--primary-color);
+  box-shadow: 0 20px 50px rgba(0,229,255,0.25), 0 0 30px rgba(255,45,120,0.18);
+}
+.card:hover::after, .card:focus::after { opacity: 1; }
 
+.store-card {
+  border: 1.5px solid var(--accent-color) !important;
+  background: linear-gradient(145deg, var(--card-bg), rgba(255,215,0,0.05)) !important;
+}
+.store-card::before { background: linear-gradient(90deg, var(--accent-color), var(--secondary-color)); }
+
+/* الأيقونة */
 .app-icon {
-  width: 100px; height: 100px; margin: 0 auto 15px;
+  width: 95px; height: 95px; margin: 0 auto 18px;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,0.02); border-radius: 20px;
-  padding: 12px; border: 2px solid var(--secondary-color);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  background: rgba(255,255,255,0.05);
+  border-radius: 22px; padding: 10px;
+  border: 1.5px solid var(--card-border);
+  transition: all 0.4s; position: relative; z-index: 2;
 }
-.app-icon img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
+.app-icon::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 24px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  opacity: 0; z-index: -1; transition: opacity 0.3s; filter: blur(10px);
+}
+.card:hover .app-icon::after { opacity: 0.75; }
+.card:hover .app-icon { transform: scale(1.08); border-color: var(--primary-color); }
+.app-icon img {
+  max-width: 100%; max-height: 100%; object-fit: contain;
+  border-radius: 14px; transition: transform 0.3s;
+}
+.card:hover .app-icon img { transform: scale(1.05); }
 
+/* العنوان */
 .title {
-  font-size: 1.5rem; font-weight: 900;
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-color));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  color: var(--primary-color); margin-bottom: 5px;
+  font-size: 1.35rem; font-weight: 900;
+  color: var(--text-color); margin-bottom: 8px;
+  position: relative; z-index: 2; letter-spacing: 0.5px;
 }
-.desc { font-size: 0.95rem; color: var(--text-color); opacity: 0.8; margin-bottom: 15px; min-height: 40px; font-weight: 500; }
 
+/* الوصف */
+.desc {
+  font-size: 0.9rem; color: var(--text-muted);
+  margin-bottom: 16px; min-height: 42px; font-weight: 500;
+  line-height: 1.6; position: relative; z-index: 2;
+}
+
+/* الأزرار */
 .luxury-btn {
-  background: var(--primary-color); border: none; color: white;
-  padding: 14px; border-radius: var(--btn-radius); font-weight: 800;
-  cursor: pointer; margin-top: 15px; transition: all 0.3s;
-  font-family: 'Cairo', sans-serif; outline: none;
-  border: 1px solid var(--secondary-color); text-transform: uppercase;
-  letter-spacing: 1px; box-shadow: var(--btn-shadow);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border: none; color: #fff; padding: 13px 20px;
+  border-radius: 14px; font-weight: 800; cursor: pointer;
+  margin-top: 14px; transition: all 0.3s;
+  font-family: 'Cairo', sans-serif;
+  text-transform: uppercase; letter-spacing: 1px;
+  box-shadow: 0 6px 18px rgba(0,229,255,0.3);
+  position: relative; z-index: 2;
 }
-.card:hover .luxury-btn, .card:focus .luxury-btn { background: var(--secondary-color); color: black; border-color: white; }
-.instant-btn { background: var(--secondary-color) !important; color: black !important; border: 2px solid white !important; font-weight: 900 !important; }
-.premiere-btn { background: var(--secondary-color) !important; color: black !important; border: 2px solid white !important; font-weight: 900 !important; }
+.luxury-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,229,255,0.5);
+  filter: brightness(1.1);
+}
+.instant-btn {
+  background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(255,45,120,0.4) !important;
+}
+.premiere-btn {
+  background: linear-gradient(135deg, var(--accent-color), var(--secondary-color)) !important;
+  color: #000 !important;
+}
 
+/* طبقة العداد */
 .timer-overlay {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  background: var(--primary-color); opacity: 0.97; display: none;
-  flex-direction: column; justify-content: center; align-items: center;
+  position: absolute; inset: 0; border-radius: 22px;
+  background: rgba(7, 11, 20, 0.96);
+  display: none; flex-direction: column;
+  justify-content: center; align-items: center;
   padding: 20px; text-align: center; z-index: 100;
-  border-radius: 24px; box-sizing: border-box;
-  border: 2px solid var(--secondary-color);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 45px rgba(0,229,255,0.55);
 }
-.prayer-msg { font-size: 1.2rem; color: white; font-weight: 800; margin-bottom: 15px; line-height: 1.6; }
-.count-down { font-size: 4rem; font-weight: 900; color: var(--secondary-color); text-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.prayer-msg {
+  font-size: 1.1rem; color: var(--primary-color);
+  font-weight: 800; margin-bottom: 15px; line-height: 1.7;
+}
+.count-down {
+  font-size: 4.5rem; font-weight: 900; color: var(--secondary-color);
+  text-shadow: 0 0 30px var(--secondary-color);
+  animation: countPulse 1s ease-in-out infinite;
+}
+@keyframes countPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
 
+/* الفوتر */
 footer {
-  text-align: center; padding: 20px 20px 20px; margin-top: 30px;
-  border-top: 2px solid var(--secondary-color);
-  color: var(--primary-color);
-  background: linear-gradient(to top, rgba(254, 189, 17, 0.05), transparent);
+  text-align: center; padding: 25px 20px; margin-top: 40px;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-muted); position: relative;
+}
+footer::before {
+  content: ''; position: absolute; top: -1px; left: 50%;
+  transform: translateX(-50%); width: 110px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
 }
 footer p { margin: 5px 0; font-weight: 700; }
 
+/* المودالات */
 .modal-overlay {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0,0,0,0.7); z-index: 10000; display: none;
-  align-items: center; justify-content: center;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  z-index: 10000; display: none; align-items: center; justify-content: center;
 }
 .login-box, .admin-panel {
-  background: var(--card-bg); border-radius: 30px; padding: 30px;
-  width: 90%; max-width: 400px; border: 3px solid var(--secondary-color);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.3); text-align: center;
+  background: var(--card-bg); border-radius: 24px; padding: 30px;
+  width: 90%; max-width: 420px;
+  border: 1.5px solid var(--primary-color);
+  box-shadow: 0 25px 60px rgba(0,229,255,0.3);
+  text-align: center; backdrop-filter: blur(20px);
 }
 .admin-panel { max-width: 700px; max-height: 85vh; overflow-y: auto; }
-.login-box h2, .admin-panel h2 { color: var(--primary-color); margin-bottom: 20px; }
+.login-box h2, .admin-panel h2 {
+  color: var(--primary-color); margin-bottom: 20px;
+  text-shadow: 0 0 15px rgba(0,229,255,0.5);
+}
 input, textarea, select {
-  width: 100%; padding: 12px 15px; border: 2px solid #ddd;
-  border-radius: 50px; font-size: 1rem; margin-bottom: 15px;
-  font-family: 'Cairo'; background: var(--card-bg); color: var(--text-color);
+  width: 100%; padding: 13px 18px;
+  border: 1.5px solid var(--card-border);
+  border-radius: 12px; font-size: 1rem; margin-bottom: 14px;
+  font-family: 'Cairo'; background: rgba(255,255,255,0.05);
+  color: var(--text-color); outline: none;
+  transition: border-color 0.3s;
 }
-.admin-panel textarea { border-radius: 20px; resize: vertical; }
+input:focus, textarea:focus, select:focus { border-color: var(--primary-color); }
+.admin-panel textarea { border-radius: 12px; resize: vertical; }
+
 button {
-  background: var(--primary-color); color: white; border: none;
-  padding: 12px 25px; border-radius: var(--btn-radius);
-  font-weight: bold; cursor: pointer; border: 1px solid var(--secondary-color);
-  font-family: 'Cairo'; margin: 5px; transition: 0.3s; box-shadow: var(--btn-shadow);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff; border: none; padding: 12px 25px;
+  border-radius: 12px; font-weight: 800; cursor: pointer;
+  font-family: 'Cairo'; margin: 5px; transition: all 0.3s;
+  box-shadow: 0 6px 18px rgba(0,229,255,0.3);
 }
-button:hover { background: var(--secondary-color); color: black; }
-.close-btn { background: #ccc !important; color: #333 !important; }
+button:hover { transform: translateY(-2px); filter: brightness(1.15); }
+.close-btn { background: #555 !important; box-shadow: none !important; }
 
 .app-list-item {
   display: flex; align-items: center; justify-content: space-between;
-  background: rgba(0,0,0,0.05); padding: 10px 15px;
-  border-radius: 50px; margin-bottom: 10px;
-  border: 1px solid var(--secondary-color);
+  background: rgba(255,255,255,0.04); padding: 11px 16px;
+  border-radius: 12px; margin-bottom: 10px;
+  border: 1px solid var(--card-border);
 }
 .app-list-item span { font-weight: bold; color: var(--primary-color); flex: 1; text-align: right; }
 .app-list-actions { display: flex; gap: 5px; }
 .edit-app-btn { background: #28a745 !important; color: white !important; padding: 5px 12px !important; font-size: 0.9rem; margin: 0 !important; }
 .delete-app-btn { background: #dc3545 !important; color: white !important; padding: 5px 12px !important; font-size: 0.9rem; margin: 0 !important; }
 .move-btn { background: #6c757d !important; color: white !important; padding: 5px 8px !important; font-size: 0.9rem; margin: 0 !important; }
-.section-title { color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 5px; margin: 20px 0 15px; }
-.edit-form-container, .settings-form-container { background: rgba(0,0,0,0.03); border-radius: 20px; padding: 20px; margin: 20px 0; border: 2px solid var(--secondary-color); }
-
-@supports not (background-clip: text) {
-  #storeName, .title { background: none; -webkit-text-fill-color: currentColor; color: var(--primary-color); }
+.section-title {
+  color: var(--primary-color); border-bottom: 1.5px solid var(--card-border);
+  padding-bottom: 6px; margin: 22px 0 16px; font-weight: 800;
+}
+.edit-form-container, .settings-form-container {
+  background: rgba(255,255,255,0.03);
+  border-radius: 16px; padding: 20px; margin: 20px 0;
+  border: 1px solid var(--card-border);
 }
 </style>
 </head>
 
 <body data-theme="light">
 
-<!-- الملاحظة الأخلاقية -->
-<div id="ethicalNotice" style="display: none;">
-  <div class="notice-box">
-    <div class="notice-icon"><i class="fas fa-exclamation-triangle"></i></div>
-    <p class="notice-text">
-      تنبيه هام:<br>
-      جميع التطبيقات في هذا المتجر <span>مجانية لوجه الله تعالى</span>،<br>
-      ويُمنع <span>بيعها أو المتاجرة بها</span>.
-    </p>
-    <p class="notice-sub">
-      نخص بالذكر أصحاب المكاتب الذين يأخذون التطبيقات ويبيعونها للناس، فأنتم <span>غير مبري الذمة</span>.<br>
-      أخوكم HDMosul
-    </p>
+<!-- شاشة البداية المتحركة -->
+<div id="splashScreen">
+  <div class="splash-glow"></div>
+  <img class="splash-logo" src="https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png" alt="HDMosul Logo">
+  <div class="splash-title">تطبيقات مجانية عبر HDMosul</div>
+  <div class="splash-sub">🏆 HALA MADRID • VIP EXCLUSIVE 👑</div>
+  <div class="splash-contact">
+    <i class="fab fa-telegram-plane"></i>
+    <div>
+      <span class="tg-label">للتواصل عبر تيليكرام</span>
+      <span>@HDMosul</span>
+    </div>
+  </div>
+  <div class="splash-progress">
+    <div class="splash-progress-bar"></div>
   </div>
 </div>
 
@@ -311,8 +553,8 @@ button:hover { background: var(--secondary-color); color: black; }
 </header>
 
 <div class="info-pill">
-  <div id="liveClock">11:45:05 PM</div>
-  <div id="liveDate">الأربعاء 2026-12-09</div>
+  <div id="liveClock">9:20:27 PM</div>
+  <div id="liveDate">الجمعة 2026-12-18</div>
   <div class="dhikr">⚽ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ⚽</div>
 </div>
 
@@ -329,9 +571,8 @@ button:hover { background: var(--secondary-color); color: black; }
   <button class="tab-btn" onclick="switchTab(event, 'store-tab')">🏆 المتجر</button>
 </div>
 
-<div id="apps-tab" class="tab-content" style="display: block;"><div class="grid" id="appsGrid"><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/6RWtGZWy/1-iraq-tv-1.png" alt="العراق TV 1 محدث"></div><div class="title">العراق TV 1 محدث</div><div class="desc">قنوات رياضية وبث مباشر لجميع الشبكات • HDMosul🚀🚀 نسخة جدبدة</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/67PXtwDB/Oscar-TV.webp" alt="أوسكار تيفي Oscar TV محدث"></div><div class="title">أوسكار تيفي Oscar TV محدث</div><div class="desc">سينمانا جميع شبكات نسخة جميلة جدا • HDMosul🚀🚀</div><div style="display: flex; gap: 10px; position: relative; z-index: 10;"><button class="luxury-btn" style="flex: 1 1 0%; pointer-events: none;">تحميل التطبيق</button><button class="luxury-btn instant-btn" style="flex: 1 1 0%; pointer-events: auto;">تحميل المشغل</button></div></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/1YpKnY1f/general-tv-pro.webp" alt="جنرال تيفي محدث"></div><div class="title">جنرال تيفي محدث</div><div class="desc">متنوع رياضة سينمانا • كود التفعيل: 000 • HDMosul🚀🚀</div><div style="display: flex; gap: 10px; position: relative; z-index: 10;"><button class="luxury-btn" style="flex: 1 1 0%; pointer-events: none;">تحميل التطبيق</button><button class="luxury-btn instant-btn" style="flex: 1 1 0%; pointer-events: auto;">موقع ثاني لتحميل</button></div></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/3mkVPzDq/Screenshot-20260715-120855.jpg" alt="برايم تيفي نسخة جديدة"></div><div class="title">برايم تيفي نسخة جديدة</div><div class="desc">كود تفعيل 2026</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/C51MvJRB/IMG-20260422-144652-368-edit-112663194689209.jpg" alt="واحد بغداد TV"></div><div class="title">واحد بغداد TV</div><div class="desc">اكواد تفعيل B1 B2 B3 B4 B5</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/FbhWbvrc/cinemana.png" alt="Cinemana CBOX 4k جديد"></div><div class="title">Cinemana CBOX 4k جديد</div><div class="desc">نسخة شاشات وتيفي بوكس • شبكة ايرثلنك حصراً • HDMosul🚀🚀</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/tMPBMMy3/Cinema-Box-Android-TV-icon.png" alt="Cinema Box Android TV"></div><div class="title">Cinema Box Android TV</div><div class="desc">تطبيق جديد</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/yBMtv4GY/Picsart-26-05-13-00-03-19-172.png" alt="يوتيوب الرسمي خفيفة لشاشات"></div><div class="title">يوتيوب الرسمي خفيفة لشاشات</div><div class="desc">نسخة. من تطويري للجميع شاشات والتيفي بوكس HDMosul🚀🚀</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/V08ghTRR/IMG-20260513-232634-473.jpg" alt="القرآن الكريم شاشات تلفزيون"></div><div class="title">القرآن الكريم شاشات تلفزيون</div><div class="desc">لشاشات تلفزيون فقط HDMosul🚀🚀</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="يوتيوب الشاشات"></div><div class="title">يوتيوب الشاشات</div><div class="desc">بدون إعلانات • يحدث تلقائي • لجميع الشاشات • HDMosul🚀🚀</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div></div></div>
-<div id="store-tab" class="tab-content" style="display: none;"><div class="grid" id="storeGrid"><div class="card store-card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/Tqd3QMfz/IMG-20260422-175208-052.jpg" alt="مكتبة التطبيقات PRO"></div><div class="title">مكتبة التطبيقات PRO</div><div class="desc">HDMosul🚀🚀 • المتجر المتكامل من Android_AppsX يعمل بشكل صفحة وايب</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card store-card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/tMgcg6tc/file-00000000e70c7243a5ef35f19d97eabc.png" alt="مكتبة التطبيقات Lite"></div><div class="title">مكتبة التطبيقات Lite</div><div class="desc">HDMosul🚀🚀 • Lite تطبيقات منوعة يعمل بشكل صفحة وايب</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card store-card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/PvT20Ryk/aptoide-tv-icon.webp" alt="Android TV متجر"></div><div class="title">Android TV متجر</div><div class="desc">متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات. HDMosul🚀🚀 •</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card store-card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/hRBZsrch/aurora-store.webp" alt="AuroraStore"></div><div class="title">AuroraStore</div><div class="desc">متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات. HDMosul🚀🚀 •</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card store-card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/GfvKFPvh/emotn-store.webp" alt="متجر إيموتن"></div><div class="title">متجر إيموتن</div><div class="desc">متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات HDMosul🚀🚀 •</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card store-card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/9mt5JVRP/1776878144246-edit-129489298127946.png" alt="مباريات اليوم اضغط"></div><div class="title">مباريات اليوم اضغط</div><div class="desc">يمكنك معرفة مباريات اليوم بشكل تلقائيا HDMosul🚀🚀</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div><div class="card store-card" tabindex="0"><div class="timer-overlay"><div class="prayer-msg">⚽ لا تجعل المشاهدة تلهيك عن الصلاة وذكر الله ⚽</div><div class="count-down">4</div></div><div class="app-icon"><img src="https://i.ibb.co/Q3kRJr0y/IMG-20260422-183846-311.jpg" alt="الدعم الفني"></div><div class="title">الدعم الفني</div><div class="desc">يمكنك ابلاغ عن طريق الايميل
-pqkbgfcn688@gmail.com</div><button class="luxury-btn" style="pointer-events: none;">تحميل</button></div></div></div>
+<div id="apps-tab" class="tab-content" style="display: block;"><div class="grid" id="appsGrid"></div></div>
+<div id="store-tab" class="tab-content" style="display: none;"><div class="grid" id="storeGrid"></div></div>
 
 <footer>
   <p id="footerLine1">👑 • PREMIUM STORE • 2026</p>
@@ -340,13 +581,13 @@ pqkbgfcn688@gmail.com</div><button class="luxury-btn" style="pointer-events: non
 
 </div>
 
-<!-- أزرار التحكم بالثيم (نهاري / ليلي) من الكود الأول -->
+<!-- أزرار التحكم بالثيم -->
 <div class="theme-switcher">
   <div class="theme-btn" data-theme-name="light" onclick="setTheme('light')" title="نهاري"></div>
   <div class="theme-btn" data-theme-name="dark" onclick="setTheme('dark')" title="ليلي"></div>
 </div>
 
-<!-- مودال تسجيل الدخول ولوحة التحكم (نفس الكود الثاني) -->
+<!-- مودال تسجيل الدخول ولوحة التحكم -->
 <div id="loginModal" class="modal-overlay" style="display: none;">
   <div class="login-box">
     <h2><i class="fas fa-lock"></i> لوحة التحكم</h2>
@@ -381,12 +622,12 @@ pqkbgfcn688@gmail.com</div><button class="luxury-btn" style="pointer-events: non
 
     <div id="appListSection" style="display: block;">
       <div class="section-title">📋 التطبيقات الحالية (اضغط تعديل)</div>
-      <div id="appListContainer" style="max-height: 300px; overflow-y: auto; padding: 5px;"><div class="app-list-item"><span>العراق TV 1 محدث</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>أوسكار تيفي Oscar TV محدث</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>جنرال تيفي محدث</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>برايم تيفي نسخة جديدة</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>واحد بغداد TV</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>Cinemana CBOX 4k جديد</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>Cinema Box Android TV</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>يوتيوب الرسمي خفيفة لشاشات</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>القرآن الكريم شاشات تلفزيون</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>يوتيوب الشاشات</span><div class="app-list-actions"><button class="move-btn"><i class="fas fa-arrow-up"></i></button><button class="move-btn"><i class="fas fa-arrow-down"></i></button><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div></div>
+      <div id="appListContainer" style="max-height: 300px; overflow-y: auto; padding: 5px;"></div>
     </div>
 
     <div id="editFormContainer" class="edit-form-container" style="display: none;">
       <h3><i class="fas fa-pen"></i> تعديل التطبيق</h3>
-      <input type="hidden" id="editAppIndex" value="11">
+      <input type="hidden" id="editAppIndex" value="9">
       <input type="text" id="editAppName" placeholder="اسم التطبيق">
       <textarea id="editAppDesc" placeholder="الوصف" rows="2"></textarea>
       <input type="text" id="editAppLink" placeholder="رابط التحميل">
@@ -412,7 +653,7 @@ pqkbgfcn688@gmail.com</div><button class="luxury-btn" style="pointer-events: non
 
     <div id="storeListSection" style="display: block;">
       <div class="section-title">📋 المتاجر الحالية</div>
-      <div id="storeListContainer" style="max-height: 300px; overflow-y: auto; padding: 5px;"><div class="app-list-item"><span>مكتبة التطبيقات PRO</span><div class="app-list-actions"><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>مكتبة التطبيقات Lite</span><div class="app-list-actions"><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>Android TV متجر</span><div class="app-list-actions"><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>AuroraStore</span><div class="app-list-actions"><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>متجر إيموتن</span><div class="app-list-actions"><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>مباريات اليوم اضغط</span><div class="app-list-actions"><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div><div class="app-list-item"><span>الدعم الفني</span><div class="app-list-actions"><button class="edit-app-btn"><i class="fas fa-edit"></i> تعديل</button><button class="delete-app-btn"><i class="fas fa-trash"></i> حذف</button></div></div></div>
+      <div id="storeListContainer" style="max-height: 300px; overflow-y: auto; padding: 5px;"></div>
     </div>
 
     <div id="editStoreFormContainer" class="edit-form-container" style="display: none;">
@@ -442,7 +683,6 @@ pqkbgfcn688@gmail.com</div><button class="luxury-btn" style="pointer-events: non
 </div>
 
 <script>
-// ========== جميع البيانات والمهام من الكود الثاني (المحتوى الجديد) مع الحفاظ على دوال الثيم من الأول ==========
 (function(){
 var OWNER_PASSWORD = "2001820";
 var currentUserRole = null;
@@ -455,147 +695,32 @@ if (/^(https?:)?\/\//i.test(input)) return input;
 return input;
 }
 
-// البيانات الجديدة كاملة
 var DEFAULT_APPS = [
-    {
-        "name": "العراق TV 1 محدث",
-        "desc": "قنوات رياضية وبث مباشر لجميع الشبكات • HDMosul🚀 نسخة جدبدة",
-        "link": "https://github.com/HDMosul-lgtm/APK/raw/refs/heads/main/aaaaaa%20(1).apk",
-        "icon": "https://i.ibb.co/6RWtGZWy/1-iraq-tv-1.png",
-        "playerName": "",
-        "playerLink": ""
-    },
-    {
-        "name": "أوسكار تيفي Oscar TV محدث",
-        "desc": "سينمانا جميع شبكات نسخة جميلة جدا • HDMosul🚀",
-        "link": "http://aftv.news/1360734",
-        "icon": "https://i.ibb.co/67PXtwDB/Oscar-TV.webp",
-        "playerName": "تحميل المشغل",
-        "playerLink": "https://github.com/Oscar-TV/apk/releases/latest/download/TDM.apk"
-    },
-    {
-        "name": "جنرال تيفي محدث",
-        "desc": "متنوع رياضة سينمانا • كود التفعيل: 000 • HDMosul🚀",
-        "link": "https://pub-439973995364482f9b3ca2c6761a8711.r2.dev/tv-box/GENRAL_BOX.apk",
-        "icon": "https://i.ibb.co/1YpKnY1f/general-tv-pro.webp",
-        "playerName": "موقع ثاني لتحميل",
-        "playerLink": "https://genraltv.bio.link/"
-    },
-    {
-        "name": "برايم تيفي نسخة جديدة",
-        "desc": "كود تفعيل 2026",
-        "link": "https://go.aftvnews.com/5168798",
-        "icon": "https://i.ibb.co/3mkVPzDq/Screenshot-20260715-120855.jpg",
-        "addedBy": "owner",
-        "playerName": "",
-        "playerLink": ""
-    },
-    {
-        "name": "واحد بغداد TV",
-        "desc": "اكواد تفعيل B1 B2 B3 B4 B5",
-        "link": "http://aftv.news/3667884",
-        "icon": "https://i.ibb.co/C51MvJRB/IMG-20260422-144652-368-edit-112663194689209.jpg",
-        "addedBy": "owner",
-        "playerName": "",
-        "playerLink": ""
-    },
-    {
-        "name": "Cinemana CBOX 4k جديد",
-        "desc": "نسخة شاشات وتيفي بوكس • شبكة ايرثلنك حصراً • HDMosul🚀",
-        "link": "https://github.com/iraqapps/tvapps/raw/refs/heads/main/apps/Cinemana_Leanback_v4.5.9.apk",
-        "icon": "https://i.ibb.co/FbhWbvrc/cinemana.png",
-        "playerName": "",
-        "playerLink": ""
-    },
-    {
-        "name": "Cinema Box Android TV",
-        "desc": "تطبيق جديد",
-        "link": "https://github.com/iraqapps/tvapps/raw/refs/heads/main/apps/Cinema%20Box%20Android%20TV_4.2.20_apks.apk",
-        "icon": "https://i.ibb.co/tMPBMMy3/Cinema-Box-Android-TV-icon.png",
-        "addedBy": "owner",
-        "playerName": "",
-        "playerLink": ""
-    },
-    {
-        "name": "يوتيوب الرسمي خفيفة لشاشات",
-        "desc": "نسخة. من تطويري للجميع شاشات والتيفي بوكس HDMosul🚀",
-        "link": "https://apk.e-droid.net/apk_t/app4034192_2251.apk?v=4",
-        "icon": "https://i.ibb.co/yBMtv4GY/Picsart-26-05-13-00-03-19-172.png",
-        "addedBy": "owner",
-        "playerName": "",
-        "playerLink": ""
-    },
-    {
-        "name": "القرآن الكريم شاشات تلفزيون",
-        "desc": "لشاشات تلفزيون فقط HDMosul🚀",
-        "link": "https://apk.e-droid.net/apk/app4035653-06dbgv.apk?v=2",
-        "icon": "https://i.ibb.co/V08ghTRR/IMG-20260513-232634-473.jpg",
-        "addedBy": "owner",
-        "playerName": "",
-        "playerLink": ""
-    },
-    {
-        "name": "يوتيوب الشاشات",
-        "desc": "بدون إعلانات • يحدث تلقائي • لجميع الشاشات • HDMosul🚀",
-        "link": "https://github.com/yuliskov/SmartTubeNext/releases/download/latest/smarttube_stable.apk",
-        "icon": "https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
-    }
+    {"name":"دراما لايف شاشات","desc":"نسخة. مميزة جدآ تدعم جميع شبكات كود تفعيل 232425","link":"https://drive.google.com/file/d/1spWZcv7uk2BGr6Eb0oABUhPMel-iERKK/view?usp=drivesdk","icon":"https://i.ibb.co/pvr7cS99/images-37.jpg","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"العراق TV 1 محدث","desc":"قنوات رياضية وبث مباشر لجميع الشبكات • HDMosul🚀 نسخة جدبدة","link":"https://github.com/HDMosul-lgtm/APK/raw/refs/heads/main/aaaaaa%20(1).apk","icon":"https://i.ibb.co/6RWtGZWy/1-iraq-tv-1.png","playerName":"","playerLink":""},
+    {"name":"أوسكار تيفي Oscar TV محدث","desc":"سينمانا جميع شبكات نسخة جميلة جدا • HDMosul🚀","link":"http://aftv.news/1360734","icon":"https://i.ibb.co/67PXtwDB/Oscar-TV.webp","playerName":"تحميل المشغل","playerLink":"https://github.com/Oscar-TV/apk/releases/latest/download/TDM.apk"},
+    {"name":"جنرال تيفي محدث","desc":"متنوع رياضة سينمانا • كود التفعيل: 000 • HDMosul🚀","link":"https://pub-439973995364482f9b3ca2c6761a8711.r2.dev/tv-box/GENRAL_BOX.apk","icon":"https://i.ibb.co/1YpKnY1f/general-tv-pro.webp","playerName":"موقع ثاني لتحميل","playerLink":"https://genraltv.bio.link/"},
+    {"name":"برايم تيفي نسخة جديدة","desc":"كود تفعيل 2026","link":"https://go.aftvnews.com/5168798","icon":"https://i.ibb.co/3mkVPzDq/Screenshot-20260715-120855.jpg","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"واحد بغداد TV","desc":"اكواد تفعيل B1 B2 B3 B4 B5","link":"http://aftv.news/3667884","icon":"https://i.ibb.co/C51MvJRB/IMG-20260422-144652-368-edit-112663194689209.jpg","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"Cinemana CBOX 4k جديد","desc":"نسخة شاشات وتيفي بوكس • شبكة ايرثلنك حصراً • HDMosul🚀","link":"https://github.com/iraqapps/tvapps/raw/refs/heads/main/apps/Cinemana_Leanback_v4.5.9.apk","icon":"https://i.ibb.co/FbhWbvrc/cinemana.png","playerName":"","playerLink":""},
+    {"name":"Cinema Box Android TV","desc":"تطبيق جديد","link":"https://github.com/iraqapps/tvapps/raw/refs/heads/main/apps/Cinema%20Box%20Android%20TV_4.2.20_apks.apk","icon":"https://i.ibb.co/tMPBMMy3/Cinema-Box-Android-TV-icon.png","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"يوتيوب الرسمي خفيفة لشاشات","desc":"نسخة. من تطويري للجميع شاشات والتيفي بوكس HDMosul🚀","link":"https://apk.e-droid.net/apk_t/app4034192_2251.apk?v=4","icon":"https://i.ibb.co/yBMtv4GY/Picsart-26-05-13-00-03-19-172.png","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"القرآن الكريم شاشات تلفزيون","desc":"لشاشات تلفزيون فقط HDMosul","link":"https://apk.e-droid.net/apk/app4035653-06dbgv.apk?v=2","icon":"https://i.ibb.co/V08ghTRR/IMG-20260513-232634-473.jpg","addedBy":"owner","playerName":"","playerLink":""},
+    {"name":"يوتيوب الشاشات","desc":"بدون إعلانات • يحدث تلقائي • لجميع الشاشات • HDMosul🚀","link":"https://github.com/yuliskov/SmartTubeNext/releases/download/latest/smarttube_stable.apk","icon":"https://cdn-icons-png.flaticon.com/512/1384/1384060.png"}
 ];
 
 var DEFAULT_STORE = [
-    {
-        "name": "مكتبة التطبيقات PRO",
-        "desc": "HDMosul🚀 • المتجر المتكامل من Android_AppsX يعمل بشكل صفحة وايب",
-        "link": "https://iraqapps.github.io/tvapps/",
-        "icon": "https://i.ibb.co/Tqd3QMfz/IMG-20260422-175208-052.jpg"
-    },
-    {
-        "name": "مكتبة التطبيقات Lite",
-        "desc": "HDMosul🚀 • Lite تطبيقات منوعة يعمل بشكل صفحة وايب",
-        "link": "https://401740.hala-web.com/",
-        "icon": "https://i.ibb.co/tMgcg6tc/file-00000000e70c7243a5ef35f19d97eabc.png"
-    },
-    {
-        "name": "Android TV متجر",
-        "desc": "متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات. HDMosul🚀 •",
-        "link": "https://tv.aptoide.com/howtoinstall.html",
-        "icon": "https://i.ibb.co/PvT20Ryk/aptoide-tv-icon.webp"
-    },
-    {
-        "name": "AuroraStore",
-        "desc": "متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات. HDMosul🚀 •",
-        "link": "https://auroraoss.com/downloads/AuroraStore/Latest/latest.apk",
-        "icon": "https://i.ibb.co/hRBZsrch/aurora-store.webp"
-    },
-    {
-        "name": "متجر إيموتن",
-        "desc": "متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات HDMosul🚀 •",
-        "link": "https://d.apkpure.net/b/APK/com.overseas.store.appstore?version=latest",
-        "icon": "https://i.ibb.co/GfvKFPvh/emotn-store.webp"
-    },
-    {
-        "name": "مباريات اليوم اضغط",
-        "desc": "يمكنك معرفة مباريات اليوم بشكل تلقائيا HDMosul🚀",
-        "link": "https://jdwel.com/today/",
-        "icon": "https://i.ibb.co/9mt5JVRP/1776878144246-edit-129489298127946.png"
-    },
-    {
-        "name": "الدعم الفني",
-        "desc": "يمكنك ابلاغ عن طريق الايميل\npqkbgfcn688@gmail.com",
-        "link": "https://mail.google.com/mail/?view=cm&fs=1&to=pqkbgfcn688@gmail.com&su=%D8%A7%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20HDMosul%20store&body=%D8%A7%D9%83%D8%AA%D8%A8%20%D9%85%D8%A7%20%D9%87%D9%8A%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%D9%87%D8%A7%D8%8C%20%D8%A7%D9%83%D8%AA%D8%A8%D9%87%D8%A7%20%D9%87%D9%86%D8%A7%20%D9%88%D8%B3%D9%8A%D8%AA%D9%85%20%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%AA%D9%87%D8%A7",
-        "icon": "https://i.ibb.co/Q3kRJr0y/IMG-20260422-183846-311.jpg"
-    }
+    {"name":"مكتبة التطبيقات PRO","desc":"HDMosul🚀 • المتجر المتكامل من Android_AppsX يعمل بشكل صفحة وايب","link":"https://iraqapps.github.io/tvapps/","icon":"https://i.ibb.co/Tqd3QMfz/IMG-20260422-175208-052.jpg"},
+    {"name":"مكتبة التطبيقات Lite","desc":"HDMosul🚀 • Lite تطبيقات منوعة يعمل بشكل صفحة وايب","link":"https://401740.hala-web.com/","icon":"https://i.ibb.co/tMgcg6tc/file-00000000e70c7243a5ef35f19d97eabc.png"},
+    {"name":"Android TV متجر","desc":"متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات. HDMosul🚀 •","link":"https://tv.aptoide.com/howtoinstall.html","icon":"https://i.ibb.co/PvT20Ryk/aptoide-tv-icon.webp"},
+    {"name":"AuroraStore","desc":"متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات. HDMosul🚀 •","link":"https://auroraoss.com/downloads/AuroraStore/Latest/latest.apk","icon":"https://i.ibb.co/hRBZsrch/aurora-store.webp"},
+    {"name":"متجر إيموتن","desc":"متجر تطبيقات مثل سوق بلي مجاني لأجهزة شاشات والتيفي بوكس وشاشات السيارات HDMosul🚀 •","link":"https://d.apkpure.net/b/APK/com.overseas.store.appstore?version=latest","icon":"https://i.ibb.co/GfvKFPvh/emotn-store.webp"},
+    {"name":"مباريات اليوم اضغط","desc":"يمكنك معرفة مباريات اليوم بشكل تلقائيا HDMosul🚀","link":"https://jdwel.com/today/","icon":"https://i.ibb.co/9mt5JVRP/1776878144246-edit-129489298127946.png"},
+    {"name":"الدعم الفني","desc":"يمكنك ابلاغ عن طريق الايميل\npqkbgfcn688@gmail.com","link":"https://mail.google.com/mail/?view=cm&fs=1&to=pqkbgfcn688@gmail.com&su=%D8%A7%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20HDMosul%20store&body=%D8%A7%D9%83%D8%AA%D8%A8%20%D9%85%D8%A7%20%D9%87%D9%8A%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%D9%87%D8%A7%D8%8C%20%D8%A7%D9%83%D8%AA%D8%A8%D9%87%D8%A7%20%D9%87%D9%86%D8%A7%20%D9%88%D8%B3%D9%8A%D8%AA%D9%85%20%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%AA%D9%87%D8%A7","icon":"https://i.ibb.co/Q3kRJr0y/IMG-20260422-183846-311.jpg"}
 ];
 
 var appsList = [], storeList = [];
-var storeSettings = {
-    "name": "HDMosul Store",
-    "logoUrl": "https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png",
-    "maintenanceMode": false,
-    "brandName": "HDMosul🚀",
-    "footer1": "👑 • PREMIUM STORE • 2026",
-    "footer2": "HD Mosul • HALA MADRID ⚪🟡"
-};
+var storeSettings = {"name":"HDMosul Store","logoUrl":"https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png","maintenanceMode":false,"brandName":"HDMosul🚀","footer1":"👑 • PREMIUM STORE • 2026","footer2":"HD Mosul • HALA MADRID ⚪🟡"};
 var currentEditIndex = null;
 var currentStoreEditIndex = null;
 
@@ -623,7 +748,6 @@ localStorage.setItem('hdmosul_store', JSON.stringify(storeList));
 renderAllApps(); renderStoreApps(); refreshAppListInPanel(); refreshStoreListInPanel();
 }
 
-// دوال الثيم (من الكود الأول)
 function setTheme(themeName) {
     document.body.setAttribute('data-theme', themeName);
     localStorage.setItem('hdmosul_theme', themeName);
@@ -671,7 +795,6 @@ return card;
 function renderAllApps() { var g = document.getElementById('appsGrid'); g.innerHTML = ''; for (var i=0; i<appsList.length; i++) g.appendChild(createAppCard(appsList[i], false)); }
 function renderStoreApps() { var g = document.getElementById('storeGrid'); g.innerHTML = ''; for (var i=0; i<storeList.length; i++) g.appendChild(createAppCard(storeList[i], true)); }
 
-// باقي الدوال (نفس الكود الثاني)
 function refreshAppListInPanel() {
 var container = document.getElementById('appListContainer'); if (!container) return;
 container.innerHTML = '';
@@ -887,20 +1010,12 @@ window.saveStoreEdit = saveStoreEdit; window.cancelStoreEdit = cancelStoreEdit; 
 window.onload = function() {
 loadSettings(); loadData(); renderAllApps(); renderStoreApps(); updateClock(); setInterval(updateClock, 1000);
 loadTheme();
+var splash = document.getElementById('splashScreen');
+setTimeout(function() {
+  splash.classList.add('hidden');
+}, 6000);
 };
 })();
 </script>
-<script>
-(function() {
-  var notice = document.getElementById('ethicalNotice');
-  if (notice) {
-    notice.style.display = 'block';
-    setTimeout(function() { notice.style.display = 'none'; }, 6000);
-  }
-})();
-</script>
-
-
-
 
 </body></html>
