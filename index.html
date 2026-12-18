@@ -22,7 +22,6 @@
   --title-font-family: 'Cairo', sans-serif;
 }
 
-/* الوضع النهاري */
 body[data-theme="light"] {
   --primary-color: #0062cc;
   --secondary-color: #d81b60;
@@ -52,13 +51,11 @@ body {
   overflow-x: hidden;
 }
 
-/* ========== شاشة البداية (إصلاح: استخدام top/left/width/height بدل inset) ========== */
+/* ========== شاشة البداية ========== */
 #splashScreen {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   z-index: 99999;
   display: flex;
   flex-direction: column;
@@ -70,15 +67,10 @@ body {
   opacity: 1;
   transition: opacity 0.8s ease, visibility 0.8s ease;
 }
-#splashScreen.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
+#splashScreen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .splash-glow {
   position: absolute;
-  width: 600px;
-  height: 600px;
+  width: 600px; height: 600px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(254,189,17,0.25) 0%, rgba(0,82,159,0.15) 40%, transparent 70%);
   animation: splashPulse 3s ease-in-out infinite;
@@ -89,8 +81,7 @@ body {
   50% { transform: scale(1.15); opacity: 1; }
 }
 .splash-logo {
-  width: 110px;
-  height: 110px;
+  width: 110px; height: 110px;
   border-radius: 50%;
   border: 3px solid #febd11;
   box-shadow: 0 0 40px rgba(254,189,17,0.8), 0 0 80px rgba(0,82,159,0.6);
@@ -99,9 +90,7 @@ body {
   opacity: 0;
   transform: scale(0.3) rotate(-30deg);
 }
-@keyframes splashLogoIn {
-  to { opacity: 1; transform: scale(1) rotate(0deg); }
-}
+@keyframes splashLogoIn { to { opacity: 1; transform: scale(1) rotate(0deg); } }
 @keyframes splashFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
@@ -121,12 +110,8 @@ body {
   text-align: center;
   padding: 0 20px;
 }
-@keyframes splashTextIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes splashShine {
-  to { background-position: 200% center; }
-}
+@keyframes splashTextIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes splashShine { to { background-position: 200% center; } }
 .splash-sub {
   margin-top: 10px;
   font-size: 1.1rem;
@@ -175,8 +160,7 @@ body {
 .splash-progress {
   position: absolute;
   bottom: 40px;
-  width: 70%;
-  max-width: 400px;
+  width: 70%; max-width: 400px;
   height: 6px;
   background: rgba(255,255,255,0.15);
   border-radius: 10px;
@@ -189,42 +173,26 @@ body {
   border-radius: 10px;
   animation: splashProgress 6s linear forwards;
 }
-@keyframes splashProgress {
-  to { width: 100%; }
-}
+@keyframes splashProgress { to { width: 100%; } }
 
-/* ========== تكييف شاشة البداية لشاشات التلفزيون (TV) ========== */
+/* ========== تكييف شاشة البداية لشاشات التلفزيون ========== */
 @media (min-width: 1280px), (min-height: 720px) and (orientation: landscape) {
   .splash-glow { width: 900px; height: 900px; }
   .splash-logo { width: 180px; height: 180px; border-width: 5px; }
-  .splash-title {
-    margin-top: 40px; font-size: 3.4rem; letter-spacing: 4px;
-    padding: 0 60px; line-height: 1.3;
-  }
+  .splash-title { margin-top: 40px; font-size: 3.4rem; letter-spacing: 4px; padding: 0 60px; line-height: 1.3; }
   .splash-sub { margin-top: 18px; font-size: 1.6rem; letter-spacing: 3px; }
-  .splash-contact {
-    margin-top: 55px; gap: 25px; padding: 20px 50px;
-    border-width: 3px; border-radius: 60px;
-  }
+  .splash-contact { margin-top: 55px; gap: 25px; padding: 20px 50px; border-width: 3px; border-radius: 60px; }
   .splash-contact i { font-size: 3rem; }
   .splash-contact span { font-size: 2rem; }
   .splash-contact .tg-label { font-size: 1.1rem; margin-bottom: 4px; }
-  .splash-progress {
-    bottom: 70px; width: 60%; max-width: 700px;
-    height: 10px; border-radius: 10px;
-  }
+  .splash-progress { bottom: 70px; width: 60%; max-width: 700px; height: 10px; border-radius: 10px; }
 }
 @media (min-width: 1920px) {
   .splash-glow { width: 1200px; height: 1200px; }
   .splash-logo { width: 240px; height: 240px; border-width: 6px; }
-  .splash-title {
-    margin-top: 55px; font-size: 4.5rem; letter-spacing: 6px; padding: 0 80px;
-  }
+  .splash-title { margin-top: 55px; font-size: 4.5rem; letter-spacing: 6px; padding: 0 80px; }
   .splash-sub { margin-top: 24px; font-size: 2.1rem; letter-spacing: 4px; }
-  .splash-contact {
-    margin-top: 70px; gap: 30px; padding: 26px 65px;
-    border-width: 4px; border-radius: 80px;
-  }
+  .splash-contact { margin-top: 70px; gap: 30px; padding: 26px 65px; border-width: 4px; border-radius: 80px; }
   .splash-contact i { font-size: 4rem; }
   .splash-contact span { font-size: 2.6rem; }
   .splash-contact .tg-label { font-size: 1.4rem; margin-bottom: 6px; }
@@ -270,7 +238,6 @@ body {
 .main-content { transition: opacity 0.3s; }
 .main-content.hidden { display: none; }
 
-/* الهيدر */
 header {
   text-align: center; padding: 32px 0 22px;
   border-bottom: 1px solid var(--card-border);
@@ -306,7 +273,6 @@ header::after {
   font-weight: 800; margin-top: 4px;
 }
 
-/* شريط المعلومات */
 .info-pill {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -323,7 +289,6 @@ header::after {
 }
 .dhikr { color: var(--accent-color); font-weight: 800; font-size: 1rem; }
 
-/* صندوق Downloader */
 .downloader-mini-container { max-width: 450px; margin: 10px auto 5px; padding: 0 20px; }
 .downloader-mini-box {
   display: flex; align-items: center; background: var(--card-bg);
@@ -350,7 +315,6 @@ header::after {
 }
 .downloader-mini-box button:hover { filter: brightness(1.15); }
 
-/* التبويبات */
 .tabs-container { display: flex; justify-content: center; gap: 15px; margin: 25px auto; padding: 0 20px; }
 .tab-btn {
   flex: 1; max-width: 220px; background: var(--card-bg);
@@ -368,14 +332,12 @@ header::after {
 }
 .tab-btn:hover:not(.active) { border-color: var(--primary-color); }
 
-/* الشبكة */
 .grid {
   display: grid; gap: 22px;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   padding: 20px; max-width: 1400px; margin: 0 auto;
 }
 
-/* البطاقة */
 .card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -412,7 +374,6 @@ header::after {
 }
 .store-card::before { background: linear-gradient(90deg, var(--accent-color), var(--secondary-color)); }
 
-/* الأيقونة */
 .app-icon {
   width: 95px; height: 95px; margin: 0 auto 18px;
   display: flex; align-items: center; justify-content: center;
@@ -434,21 +395,17 @@ header::after {
 }
 .card:hover .app-icon img { transform: scale(1.05); }
 
-/* العنوان */
 .title {
   font-size: 1.35rem; font-weight: 900;
   color: var(--text-color); margin-bottom: 8px;
   position: relative; z-index: 2; letter-spacing: 0.5px;
 }
-
-/* الوصف */
 .desc {
   font-size: 0.9rem; color: var(--text-muted);
   margin-bottom: 16px; min-height: 42px; font-weight: 500;
   line-height: 1.6; position: relative; z-index: 2;
 }
 
-/* الأزرار */
 .luxury-btn {
   background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   border: none; color: #fff; padding: 13px 20px;
@@ -474,7 +431,6 @@ header::after {
   color: #000 !important;
 }
 
-/* طبقة العداد */
 .timer-overlay {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
@@ -502,7 +458,6 @@ header::after {
   50% { transform: scale(1.15); }
 }
 
-/* الفوتر */
 footer {
   text-align: center; padding: 25px 20px; margin-top: 40px;
   border-top: 1px solid var(--card-border);
@@ -515,7 +470,6 @@ footer::before {
 }
 footer p { margin: 5px 0; font-weight: 700; }
 
-/* المودالات */
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; width: 100%; height: 100%;
@@ -1066,10 +1020,100 @@ window.saveStoreEdit = saveStoreEdit; window.cancelStoreEdit = cancelStoreEdit; 
 window.onload = function() {
 loadSettings(); loadData(); renderAllApps(); renderStoreApps(); updateClock(); setInterval(updateClock, 1000);
 loadTheme();
+
+// ========== نظام كود التفعيل لمرة واحدة ==========
+var VALID_CODES = ["200927", "202711", "33013"];
+var USED_CODES_KEY = "hdmosul_used_codes";
+var ACTIVATED_KEY = "hdmosul_activated";
+
+function getUsedCodes() {
+  try { return JSON.parse(localStorage.getItem(USED_CODES_KEY)) || []; } catch(e){ return []; }
+}
+function saveUsedCode(code) {
+  var used = getUsedCodes();
+  if (used.indexOf(code) === -1) used.push(code);
+  localStorage.setItem(USED_CODES_KEY, JSON.stringify(used));
+}
+function isActivated() {
+  return localStorage.getItem(ACTIVATED_KEY) === "true";
+}
+function activateStore() {
+  localStorage.setItem(ACTIVATED_KEY, "true");
+}
+
 var splash = document.getElementById('splashScreen');
+
+if (isActivated()) {
+  setTimeout(function() { splash.classList.add('hidden'); }, 6000);
+  return;
+}
+
 setTimeout(function() {
   splash.classList.add('hidden');
+  showLockScreen();
 }, 6000);
+
+function showLockScreen() {
+  if (document.getElementById('lockScreen')) return;
+  var lock = document.createElement('div');
+  lock.id = 'lockScreen';
+  lock.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%, #0a2a4a 0%, #001a33 60%, #000d1a 100%);color:#fff;padding:20px;text-align:center;overflow-y:auto;';
+  lock.innerHTML = ''
+    + '<div style="max-width:520px;width:100%;">'
+    + '  <img src="https://i.ibb.co/dwKGHRP0/sdv001272022-D1-QAN.png" alt="HDMosul" style="width:90px;height:90px;border-radius:50%;border:3px solid #febd11;box-shadow:0 0 30px rgba(254,189,17,0.7);margin-bottom:20px;">'
+    + '  <h2 style="font-family:Cairo,sans-serif;font-weight:900;font-size:1.6rem;margin:0 0 8px;color:#febd11;">🔒 المتجر محمي</h2>'
+    + '  <p style="font-family:Cairo,sans-serif;font-size:1rem;color:#cfe3ff;line-height:1.8;margin:0 0 18px;">للدخول إلى المتجر، الرجاء إدخال كود التفعيل الخاص بك.<br>الكود يُستخدم <b style="color:#febd11;">مرة واحدة فقط</b>.</p>'
+    + '  <div style="background:rgba(255,255,255,0.06);border:1.5px solid #febd11;border-radius:16px;padding:14px 18px;margin-bottom:18px;">'
+    + '    <div style="font-family:Cairo,sans-serif;font-size:0.9rem;color:#febd11;font-weight:800;margin-bottom:6px;">📩 للحصول على كود التفعيل</div>'
+    + '    <div style="font-family:Cairo,sans-serif;font-size:1.05rem;color:#fff;font-weight:700;line-height:1.8;">تواصل معنا عبر تيليكرام على الحساب التالي:</div>'
+    + '    <div style="font-family:Cairo,sans-serif;font-size:1.5rem;font-weight:900;color:#29b6f6;direction:ltr;letter-spacing:1px;margin-top:4px;">@HDMosul</div>'
+    + '  </div>'
+    + '  <input type="text" id="activationCodeInput" placeholder="أدخل كود التفعيل هنا" dir="ltr" style="width:100%;padding:14px 18px;border-radius:12px;border:1.5px solid #febd11;background:rgba(255,255,255,0.08);color:#fff;font-family:Cairo,sans-serif;font-size:1rem;text-align:center;letter-spacing:1px;margin-bottom:12px;outline:none;">'
+    + '  <button id="activateBtn" style="width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#febd11,#00529f);color:#fff;font-family:Cairo,sans-serif;font-weight:900;font-size:1.05rem;cursor:pointer;box-shadow:0 6px 18px rgba(254,189,17,0.4);">✅ تفعيل المتجر</button>'
+    + '  <div id="activationMsg" style="font-family:Cairo,sans-serif;font-size:0.95rem;margin-top:14px;min-height:22px;font-weight:700;"></div>'
+    + '  <div style="font-family:Cairo,sans-serif;font-size:0.8rem;color:#8fa3bf;margin-top:22px;">HDMosul Store • 2026</div>'
+    + '</div>';
+  document.body.appendChild(lock);
+
+  var input = document.getElementById('activationCodeInput');
+  var btn = document.getElementById('activateBtn');
+  var msg = document.getElementById('activationMsg');
+
+  function tryActivate() {
+    var code = (input.value || '').trim().toUpperCase();
+    if (!code) {
+      msg.style.color = '#ff6b6b';
+      msg.textContent = '⚠️ الرجاء إدخال كود التفعيل';
+      return;
+    }
+    var used = getUsedCodes();
+    if (used.indexOf(code) !== -1) {
+      msg.style.color = '#ff6b6b';
+      msg.textContent = '❌ هذا الكود تم استخدامه مسبقاً';
+      return;
+    }
+    if (VALID_CODES.indexOf(code) === -1) {
+      msg.style.color = '#ff6b6b';
+      msg.textContent = '❌ كود التفعيل غير صحيح';
+      return;
+    }
+    saveUsedCode(code);
+    activateStore();
+    msg.style.color = '#4ade80';
+    msg.textContent = '✅ تم التفعيل بنجاح! جاري فتح المتجر...';
+    setTimeout(function() {
+      lock.style.transition = 'opacity 0.6s ease';
+      lock.style.opacity = '0';
+      setTimeout(function() { lock.remove(); }, 600);
+    }, 900);
+  }
+
+  btn.onclick = tryActivate;
+  input.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); tryActivate(); }
+  });
+  input.focus();
+}
 };
 })();
 </script>
